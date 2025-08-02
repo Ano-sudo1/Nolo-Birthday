@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Bonolo 🎉</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(-45deg, #ff66b2, #ff3399, #ff1a75, #ff4d94);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #333;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  cursor: url('https://cdn-icons-png.flaticon.com/32/833/833472.png'), auto;
+}
+
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Sparkle canvas behind container but above background */
+    canvas#sparkle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0; /* below hearts and confetti which are 0 and 1 */
+      width: 120vw;
+      height: 120vh;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: url('https://emoji.slack-edge.com/T024F67JP/heart/59e9ba5f78cb731f.png') no-repeat center center / contain;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      max-width: 600px;
+      padding: 2rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.5s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    /* Center the button */
+    button {
+      display: block;
+      margin: 2rem auto 0 auto; /* top margin, horizontally centered */
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      background-color: #ff6f91;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff477e;
+    }
+
+    img {
+      width: 250px;
+      border-radius: 15px;
+      margin-top: 1rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    canvas#confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sparkle-canvas"></canvas>
+  <div class="hearts"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="container">
+    <div class="slide active">
+     <h1>Excuse me madam shnookums,how do you dooooo👋</h1>
+      <p>Apparently today is a veryyyyyyy special day...mhmmm i wonder what it is🤔🧐</p>
+      <img src="Pic 1.jpg" alt="Bonolo being cute" />
+      <button onclick="nextSlide()">curious???....click here🤔</button>
+    </div>
+
+    <div class="slide">
+      <h1>It's your mother f****ng Birthday!!!!!😝🥳</h1>
+      <p>You're 20!!!,hehe...grey hairs and stuff</p>
+      <img src="Pic 2.jpg" alt="Bonolo standing cool" />
+      <button onclick="nextSlide()">Annnyyway...click here now</button>
+    </div>
+
+    <div class="slide">
+      <h1>💖💖</h1>
+      <p id="finalMessage"></p>
+      <button onclick="replay()">Replay</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    let current = 0;
+
+    function nextSlide() {
+      slides[current].classList.remove("active");
+      current++;
+      if (current >= slides.length) current = slides.length - 1;
+      slides[current].classList.add("active");
+
+      if (current === slides.length - 1) {
+        startConfetti();
+      }
+    }
+
+    function replay() {
+      slides[current].classList.remove("active");
+      current = 0;
+      slides[current].classList.add("active");
+      stopConfetti();
+    }
+
+    const finalMessage = `Today's your birthday my heart, a day that's all about you and only you, its also my favourite day, cause of obvious reasons and stuff, but yeah, you know from the time we got together, you’ve been nothing short of a blessing. Your smile(which i adore, if i could only see one thing for the rest of my life, it would be your smile,by the way),anyway it has this magical way of making everything feel at ease, its so soothing, and your laugh (oh my days)there's nothing that brings me more joy,its the kind of sound that lingers in my head all the time, and your presence? i cant lie, it's my favorite place to be.
+
+Its your first birthday being with me and I just wanted to do something different. Something that, even if just a little, shows how grateful I am to have you in my life. Because I really am. So, so grateful.
+
+This little website may be simple, but it comes with so much love. It’s just a small reflection of how big my appreciation is for you. I hope your day is filled with happiness, surprises, and everything that makes you feel as beautiful and special as you are.
+
+Happy Birthday,Nolo. 
+You deserve the world and I hope I can give you at least a piece of it, one day. 💖🎉
+`;
+
+    document.getElementById("finalMessage").innerText = finalMessage;
+
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confetti = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiInterval;
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createParticle() {
+      return {
+        x: random(0, window.innerWidth),
+        y: random(-window.innerHeight, 0),
+        r: random(5, 10),
+        d: random(1, 5),
+        color: `hsl(${Math.floor(random(0, 360))}, 70%, 60%)`,
+        tilt: random(-10, 10),
+        tiltAngle: 0
+      };
+    }
+
+    function drawParticles() {
+      confetti.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => {
+        confetti.beginPath();
+        confetti.lineWidth = p.r;
+        confetti.strokeStyle = p.color;
+        confetti.moveTo(p.x + p.tilt + p.r / 2, p.y);
+        confetti.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+        confetti.stroke();
+      });
+      updateParticles();
+    }
+
+    function updateParticles() {
+      for (let i = 0; i < confettiParticles.length; i++) {
+        let p = confettiParticles[i];
+        p.y += Math.cos(p.d) + 2;
+        p.tilt += Math.sin(p.tiltAngle) * 2;
+        p.tiltAngle += 0.1;
+
+        if (p.y > window.innerHeight) {
+          confettiParticles[i] = createParticle();
+          confettiParticles[i].y = -10;
+        }
+      }
+    }
+
+    function startConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      confettiParticles = Array.from({length: 150}, createParticle);
+      confettiInterval = setInterval(drawParticles, 30);
+    }
+
+    function stopConfetti() {
+      clearInterval(confettiInterval);
+      confetti.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+
+    // Hearts animation
+    function createHearts() {
+      const heartsContainer = document.querySelector(".hearts");
+
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 10000);
+      }, 500);
+    }
+
+    createHearts();
+
+    // Sparkles animation
+    const sparkleCanvas = document.getElementById('sparkle-canvas');
+    const sparkleCtx = sparkleCanvas.getContext('2d');
+
+    let sparkles = [];
+
+    function initSparkles() {
+      sparkleCanvas.width = window.innerWidth;
+      sparkleCanvas.height = window.innerHeight;
+
+      sparkles = [];
+      for(let i = 0; i < 80; i++) {
+        sparkles.push({
+          x: Math.random() * sparkleCanvas.width,
+          y: Math.random() * sparkleCanvas.height,
+          radius: Math.random() * 1.5 + 0.5,
+          alpha: Math.random(),
+          alphaChange: (Math.random() * 0.02) + 0.01,
+          dx: (Math.random() - 0.5) * 0.2,
+          dy: (Math.random() - 0.5) * 0.2
+        });
+      }
+    }
+
+    function drawSparkles() {
+      sparkleCtx.clearRect(0, 0, sparkleCanvas.width, sparkleCanvas.height);
+      sparkles.forEach(sparkle => {
+        sparkleCtx.beginPath();
+        sparkleCtx.arc(sparkle.x, sparkle.y, sparkle.radius, 0, Math.PI * 2);
+        sparkleCtx.fillStyle = `rgba(255, 182, 193, ${sparkle.alpha})`; // pinkish sparkle
+        sparkleCtx.shadowColor = 'rgba(255, 182, 193, 0.8)';
+        sparkleCtx.shadowBlur = 5;
+        sparkleCtx.fill();
+
+        // Update sparkle alpha for twinkle effect
+        sparkle.alpha += sparkle.alphaChange;
+        if(sparkle.alpha <= 0 || sparkle.alpha >= 1) {
+          sparkle.alphaChange = -sparkle.alphaChange;
+        }
+
+        // Move sparkle slowly
+        sparkle.x += sparkle.dx;
+        sparkle.y += sparkle.dy;
+
+        // Wrap around screen edges
+        if(sparkle.x > sparkleCanvas.width) sparkle.x = 0;
+        else if(sparkle.x < 0) sparkle.x = sparkleCanvas.width;
+
+        if(sparkle.y > sparkleCanvas.height) sparkle.y = 0;
+        else if(sparkle.y < 0) sparkle.y = sparkleCanvas.height;
+      });
+    }
+
+    function animateSparkles() {
+      drawSparkles();
+      requestAnimationFrame(animateSparkles);
+    }
+
+    window.addEventListener('resize', () => {
+      sparkleCanvas.width = window.innerWidth;
+      sparkleCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      initSparkles();
+    });
+
+    initSparkles();
+    animateSparkles();
+
+  </script>
+</body>
+</html>
